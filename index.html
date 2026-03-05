@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecon Systems - Executive Summary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      :root {
+        --primary-blue: #0a2e4d;
+        --accent-teal: #008080;
+        --highlight-orange: #e67e22;
+        --light-bg: #f4f7f9;
+        --text-dark: #2c3e50;
+        --text-light: #5f6c7b;
+        --border-color: #e1e8ed;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 10pt;
+        line-height: 1.4;
+        color: var(--text-dark);
+        background-color: #ffffff;
+        width: 210mm; /* A4 width */
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 10mm 12mm; /* Reduced print margins */
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+      }
+
+      h1 {
+        font-size: 22pt;
+        color: var(--primary-blue);
+        line-height: 1.1;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+      }
+      h2 {
+        font-size: 12pt;
+        color: var(--accent-teal);
+        margin-bottom: 10px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      h3 {
+        font-size: 10pt;
+        color: var(--primary-blue);
+        margin-bottom: 4px;
+        font-weight: 700;
+      }
+
+      /* Layout Utilities */
+      .flex-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      .grid-main {
+        display: grid;
+        grid-template-columns: 32% 65%;
+        gap: 3%;
+        margin-top: 15px;
+      }
+
+      /* Components */
+      .header-section {
+        border-bottom: 4px solid var(--primary-blue);
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+      }
+
+      .tagline {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10pt;
+        color: var(--accent-teal);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .meta-info {
+        font-size: 8.5pt;
+        color: var(--text-light);
+        display: flex;
+        gap: 15px;
+      }
+
+      .meta-info span i {
+        margin-right: 5px;
+        color: var(--highlight-orange);
+      }
+
+      .company-overview {
+        background-color: var(--light-bg);
+        padding: 12px;
+        border-left: 4px solid var(--accent-teal);
+        margin-bottom: 15px;
+        font-size: 9.5pt;
+        text-align: justify;
+      }
+
+      /* Sidebar Elements */
+      .stat-box {
+        background: var(--primary-blue);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border-radius: 4px;
+      }
+      .stat-box .num {
+        font-size: 14pt;
+        font-weight: 800;
+        display: block;
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+      .stat-box .label {
+        font-size: 7pt;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+
+      .leadership-card {
+        background: #fff;
+        border: 1px solid var(--border-color);
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      .leadership-role {
+        font-size: 8pt;
+        color: var(--accent-teal);
+        font-weight: 600;
+      }
+
+      .list-compact {
+        list-style: none;
+      }
+      .list-compact li {
+        padding: 3px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 9pt;
+        display: flex;
+        align-items: center;
+      }
+      .list-compact li:last-child {
+        border-bottom: none;
+      }
+      .list-compact li i {
+        color: var(--highlight-orange);
+        margin-right: 8px;
+        font-size: 8pt;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .tech-tag {
+        background: #eef4f8;
+        color: var(--primary-blue);
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 8pt;
+        font-weight: 600;
+        border: 1px solid #dde6ed;
+      }
+
+      /* Main Content Elements */
+      .capability-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 10px;
+      }
+      .capability-icon {
+        background: var(--light-bg);
+        color: var(--accent-teal);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        margin-right: 10px;
+        font-size: 11pt;
+        flex-shrink: 0;
+      }
+
+      .project-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-left: 3px solid var(--highlight-orange);
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      }
+      .project-loc {
+        font-size: 8pt;
+        color: var(--text-light);
+        float: right;
+      }
+
+      .client-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .client-box {
+        background: var(--light-bg);
+        padding: 6px;
+        text-align: center;
+        font-size: 8pt;
+        font-weight: 700;
+        color: var(--primary-blue);
+        border-radius: 3px;
+      }
+
+      .footer {
+        margin-top: 20px;
+        border-top: 2px solid var(--border-color);
+        padding-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 9pt;
+        color: var(--text-light);
+      }
+      .footer-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-item i {
+        color: var(--primary-blue);
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- Header -->
+    <header class="header-section">
+      <div class="flex-row">
+        <div>
+          <h1>Telecon Systems</h1>
+          <div class="tagline">Customized Instrumentation, Automation &amp; Electrical Systems Solutions</div>
+        </div>
+        <div style="text-align: right">
+          <div style="font-weight: 800; font-size: 24pt; color: #e0e0e0; font-family: 'Montserrat'">C2C</div>
+          <div style="font-size: 7pt; color: var(--text-light); letter-spacing: 1px">CONCEPT TO COMMISSIONING</div>
+        </div>
+      </div>
+      <div class="meta-info" style="margin-top: 10px">
+        <span><i class="fas fa-calendar-alt"></i> Est. 1992</span>
+        <span><i class="fas fa-map-marker-alt"></i> Noida, India</span>
+        <span><i class="fas fa-certificate"></i> ISO 9001:2015 | 14001:2015 | 45001:2018</span>
+      </div>
+    </header>
+
+    <!-- Executive Overview -->
+    <section class="company-overview">
+      <strong>Telecon Systems</strong> is an ISO-certified engineering firm providing comprehensive turnkey solutions.
+      With over three decades of excellence, we specialize in the design, supply, installation, and commissioning of
+      instrumentation, automation, and electrical systems. We deliver cutting-edge Industrial IoT, SCADA, and Disaster
+      Management solutions for critical infrastructure across 10+ countries.
+    </section>
+
+    <!-- Main Grid Layout -->
+    <div class="grid-main">
+      <!-- Left Sidebar -->
+      <aside>
+        <!-- Key Stats -->
+        <div class="grid-2" style="margin-bottom: 20px">
+          <div class="stat-box">
+            <span class="num">32+</span>
+            <span class="label">Years</span>
+          </div>
+          <div class="stat-box">
+            <span class="num">500+</span>
+            <span class="label">Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="num">10+</span>
+            <span class="label">Countries</span>
+          </div>
+          <div class="stat-box" style="background: var(--accent-teal)">
+            <span class="num">ISO</span>
+            <span class="label">Certified</span>
+          </div>
+        </div>
+
+        <!-- Leadership -->
+        <h2 style="font-size: 10pt">Leadership</h2>
+        <div class="leadership-card">
+          <h3>Rakesh Chopra</h3>
+          <div class="leadership-role">Founder &amp; MD (38+ Years Exp.)</div>
+          <div style="font-size: 8pt; margin-top: 3px">
+            Electronics &amp; Comm. Engineer. Visionary entrepreneur driving quality &amp; safety.
+          </div>
+        </div>
+        <div class="leadership-card">
+          <h3>Astik Chopra</h3>
+          <div class="leadership-role">Director</div>
+          <div style="font-size: 8pt; margin-top: 3px">
+            Spearheading innovations in Industrial IoT, Smart City solutions &amp; Water Infrastructure.
+          </div>
+        </div>
+
+        <!-- Industry Sectors -->
+        <h2 style="font-size: 10pt; margin-top: 15px">Key Sectors</h2>
+        <ul class="list-compact">
+          <li><i class="fas fa-oil-well"></i> Oil &amp; Gas / Petrochem</li>
+          <li><i class="fas fa-atom"></i> Nuclear Power</li>
+          <li><i class="fas fa-water"></i> Water Infrastructure</li>
+          <li><i class="fas fa-city"></i> Smart Cities</li>
+          <li><i class="fas fa-pills"></i> Pharmaceuticals</li>
+          <li><i class="fas fa-bolt"></i> Power Generation</li>
+          <li><i class="fas fa-triangle-exclamation"></i> Disaster Management</li>
+        </ul>
+
+        <!-- Tech Stack -->
+        <h2 style="font-size: 10pt; margin-top: 15px">Technologies</h2>
+        <div class="tech-tags">
+          <span class="tech-tag">PLC / SCADA / DCS</span>
+          <span class="tech-tag">Industrial IoT</span>
+          <span class="tech-tag">Cloud Monitoring</span>
+          <span class="tech-tag">Satellite Comm.</span>
+          <span class="tech-tag">GPRS / 4G</span>
+          <span class="tech-tag">Custom Software</span>
+        </div>
+      </aside>
+
+      <!-- Right Content -->
+      <main>
+        <!-- Core Capabilities -->
+        <h2>Core Capabilities</h2>
+        <div class="grid-2" style="margin-bottom: 20px">
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-plug"></i></div>
+            <div>
+              <h3>Turnkey Electrical &amp; Inst.</h3>
+              <p style="font-size: 8.5pt">
+                Complete C2C services including design, supply, cabling, and commissioning.
+              </p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-network-wired"></i></div>
+            <div>
+              <h3>Automation (SCADA/PLC)</h3>
+              <p style="font-size: 8.5pt">Advanced control systems for dams, barrages, and manufacturing plants.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-tower-broadcast"></i></div>
+            <div>
+              <h3>Disaster Warning Systems</h3>
+              <p style="font-size: 8.5pt">End-to-end ICT solutions for cyclones, flash floods, and tsunamis.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-scale-balanced"></i></div>
+            <div>
+              <h3>NABL Calibration</h3>
+              <p style="font-size: 8.5pt">Accredited lab for Mass, Dimension, Temp &amp; Pressure calibration.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-cloud"></i></div>
+            <div>
+              <h3>IoT &amp; Smart Cities</h3>
+              <p style="font-size: 8.5pt">Cloud-based water management and remote monitoring solutions.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <div class="capability-icon"><i class="fas fa-users-gear"></i></div>
+            <div>
+              <h3>Manpower Outsourcing</h3>
+              <p style="font-size: 8.5pt">Providing specialized technical personnel for global projects.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature Projects -->
+        <h2>Signature Projects</h2>
+        <div class="project-card">
+          <span class="project-loc">Himachal Pradesh</span>
+          <h3>India's First Flash Flood EWS (2016)</h3>
+          <p style="font-size: 9pt; margin-top: 4px">
+            Designed and commissioned the country's first Early Warning System for Flash Floods at Larji Dam.
+          </p>
+        </div>
+        <div class="project-card">
+          <span class="project-loc">Rajasthan</span>
+          <h3>Jaisalmer Rural Water SCADA</h3>
+          <p style="font-size: 9pt; margin-top: 4px">
+            Large-scale SCADA implementation covering 176 villages and 11 pump houses with wireless data transmission.
+          </p>
+        </div>
+        <div class="project-card">
+          <span class="project-loc">Goa</span>
+          <h3>Cyclone Early Warning System</h3>
+          <p style="font-size: 9pt; margin-top: 4px">
+            State-wide dissemination system utilizing mass alert tower sirens and satellite terminals.
+          </p>
+        </div>
+
+        <!-- Major Clients -->
+        <h2 style="margin-top: 20px">Trusted By</h2>
+        <div class="client-grid">
+          <div class="client-box">NHPC</div>
+          <div class="client-box">NTPC</div>
+          <div class="client-box">SIEMENS</div>
+          <div class="client-box">UNILEVER</div>
+          <div class="client-box">SJVN</div>
+          <div class="client-box">COCHIN SHIPYARD</div>
+          <div class="client-box">MECL</div>
+          <div class="client-box">GURUGRAM SMART CITY</div>
+          <div class="client-box">UJJAIN SMART CITY</div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-item">
+        <i class="fas fa-location-dot"></i>
+        <span>C-42, Sector-6, Noida, UP - 201301, India</span>
+      </div>
+      <div class="footer-item">
+        <i class="fas fa-phone"></i>
+        <span>+91-120-4345549</span>
+      </div>
+      <div class="footer-item">
+        <i class="fas fa-globe"></i>
+        <span>www.telecon-systems.com</span>
+      </div>
+      <div class="footer-item">
+        <i class="fas fa-envelope"></i>
+        <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8be2e5ede4cbffeee7eee8e4e5a6f8f2f8ffeee6f8a5e8e4e6">[email&#160;protected]</a></span>
+      </div>
+    </footer>
+  
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body></html>
